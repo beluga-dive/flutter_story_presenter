@@ -32,3 +32,6 @@ build/
 example/windows/flutter/generated_plugins.cmake
 example/windows/flutter/generated_plugin_registrant.cc
 example/macos/Flutter/GeneratedPluginRegistrant.swift
+
+# Flutter Version Management (FVM): local links to the installed SDK
+.fvm/
