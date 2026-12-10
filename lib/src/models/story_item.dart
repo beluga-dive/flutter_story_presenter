@@ -14,7 +14,6 @@ class StoryItem {
     this.errorWidget,
     this.imageConfig,
     this.textConfig,
-    this.webConfig,
     this.customWidget,
     this.audioConfig,
     this.stickers = const [],
@@ -54,7 +53,7 @@ class StoryItem {
 
   final StoryItemType storyItemType;
 
-  /// Asset URL, File Path or Web URL
+  /// Asset URL, File Path or network URL
   final String? url;
 
   /// Applicable when [storyItemType] is [StoryItemType.video]
@@ -74,7 +73,4 @@ class StoryItem {
 
   /// Applicable when [storyItemType] is [StoryItemType.text]
   final StoryViewTextConfig? textConfig;
-
-  /// Applicable when [storyItemType] is [StoryItemType.web]
-  final StoryViewWebConfig? webConfig;
 }

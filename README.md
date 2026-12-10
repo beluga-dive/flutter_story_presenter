@@ -8,7 +8,6 @@ This Flutter package makes it easy to create story and news views like popular s
 
 ![Video Story](https://devkrest.com/flutter_story_presenter/video_story.gif)
 ![Image Story](https://devkrest.com/flutter_story_presenter/image_story.gif)
-![Web Story](https://devkrest.com/flutter_story_presenter/web_story.gif)
 ![Custom Story 1](https://devkrest.com/flutter_story_presenter/custom_story_1.gif) 
 ![Custom Story 2](https://devkrest.com/flutter_story_presenter/custom_story_2.gif)
 ![Audio Story](https://devkrest.com/flutter_story_presenter/audio_story.gif)
@@ -18,7 +17,7 @@ https://devkrest.com/github/flutter-story-presenter-demo.mp4
 
 ## 🤌🏻 Features
 
-🔹 **Supported Media Types**: Images, Videos, Text, Web & Custom
+🔹 **Supported Media Types**: Images, Videos, Text & Custom. Beluga's fork removed web stories, because their web view plugin does not build with Android Gradle Plugin 9.
 
 🔹 **Custom Loader & Thumbnails**: Add your custom thumbnails or loaders while loading the story
 
@@ -70,11 +69,6 @@ FlutterStoryPresenter(
         StoryItem(
             url:'We won this tournament ... Many more to go',
             type: StoryItemType.text,
-        ),
-        /// For Web Story Item
-        StoryItem(
-            url:'https://devkrest.com/',
-            type: StoryItemType.web,
         ),
         /// For Custom Story Item
         StoryItem(
@@ -158,7 +152,7 @@ storyController.unMute();
 
 ### Using `StoryItem`
 
-The `StoryItem` class is used to define the individual items displayed in a `FlutterStoryPresenter`. Each `StoryItem` can represent an image, video, text, web content, or a custom widget.
+The `StoryItem` class is used to define the individual items displayed in a `FlutterStoryPresenter`. Each `StoryItem` can represent an image, video, text, or a custom widget.
 
 ```dart
 const StoryItem({
@@ -172,15 +166,14 @@ const StoryItem({
   this.errorWidget,
   this.imageConfig,
   this.textConfig,
-  this.webConfig,
   this.customWidget,
 });
 ```
 
 #### Parameters
 
-- **url**: The URL, file path, or web URL of the story item. Required unless `storyItemType` is `custom`.
-- **storyItemType**: The type of story item. Required. It can be an image, video, text, web content, or custom.
+- **url**: The URL or file path of the story item. Required unless `storyItemType` is `custom`.
+- **storyItemType**: The type of story item. Required. It can be an image, video, text, or custom.
 - **thumbnail**: A widget to display as a thumbnail.
 - **isMuteByDefault**: A boolean indicating whether the video should be muted by default. Applicable when `storyItemType` is `video`.
 - **duration**: The duration for displaying the widget. Defaults to 3 seconds.
@@ -189,7 +182,6 @@ const StoryItem({
 - **errorWidget**: A widget to display when an error occurs while loading the view.
 - **imageConfig**: Configuration for image stories.
 - **textConfig**: Configuration for text stories.
-- **webConfig**: Configuration for web stories.
 - **customWidget**: A custom widget to display fully instead of any other view. Required when `storyItemType` is `custom`.
 
 #### Example
@@ -383,37 +375,6 @@ class _HomeState extends State<Home> {
               )),
           videoConfig: StoryViewVideoConfig(
             fit: BoxFit.contain,
-          ),
-        ),
-      ],
-    ),
-    StoryModel(
-      userName: 'Harsh P.',
-      userProfile: 'https://devkrest.com/team/harsh.jpg',
-      stories: [
-        StoryItem(
-          storyItemType: StoryItemType.web,
-          url: 'https://quirkywanderer.com/web-stories/bijli-mahadev-trek/',
-          duration: const Duration(seconds: 20),
-          imageConfig: StoryViewImageConfig(
-            fit: BoxFit.contain,
-            progressIndicatorBuilder: (p0, p1, p2) =>
-            const Center(
-              child: CupertinoActivityIndicator(),
-            ),
-          ),
-        ),
-        StoryItem(
-          storyItemType: StoryItemType.web,
-          url:
-          'https://www.ndtv.com/webstories/travel/10-things-to-do-in-amritsar-from-golden-temple-visit-to-wagah-border-47',
-          duration: const Duration(seconds: 20),
-          imageConfig: StoryViewImageConfig(
-            fit: BoxFit.contain,
-            progressIndicatorBuilder: (p0, p1, p2) =>
-            const Center(
-              child: CupertinoActivityIndicator(),
-            ),
           ),
         ),
       ],
