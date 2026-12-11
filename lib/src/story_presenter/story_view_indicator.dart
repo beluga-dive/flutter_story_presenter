@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/story_view_indicator_config.dart';
 
 class StoryViewIndicator extends StatelessWidget {

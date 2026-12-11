@@ -43,6 +43,8 @@ dependencies:
   cached_network_image:
   just_audio:
 
+  cupertino_ui: 1.1.8
+  material_ui: 1.13.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
